@@ -1268,7 +1268,7 @@ main section[id] {
   color: var(--text);
 }
 
-.donate-help a {
+.donate-help a:not(.btn) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1279,12 +1279,12 @@ main section[id] {
   white-space: nowrap;
 }
 
-.donate-help a svg {
+.donate-help a:not(.btn) svg {
   width: 16px;
   height: 16px;
 }
 
-.donate-help a:hover {
+.donate-help a:not(.btn):hover {
   text-decoration: underline;
 }
 
@@ -1666,7 +1666,8 @@ main section[id] {
     grid-template-columns: auto 1fr;
   }
 
-  .donate-help a {
+  .donate-help a:not(.btn),
+  .donate-help .btn {
     grid-column: 2;
   }
 
