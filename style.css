@@ -159,7 +159,8 @@ main,
   -webkit-backdrop-filter: blur(18px);
 }
 
-.header-inner {
+.header-inner,
+.nav-wrap {
   height: 74px;
   display: flex;
   align-items: center;
@@ -1603,7 +1604,8 @@ main section[id] {
     scroll-padding-top: 82px;
   }
 
-  .header-inner {
+  .header-inner,
+.nav-wrap {
     height: 68px;
   }
 
@@ -1639,7 +1641,8 @@ main section[id] {
     transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
   }
 
-  .header-inner > .btn-discord {
+  .header-inner > .btn-discord,
+  .nav-wrap > .btn-discord {
     margin-left: 8px;
   }
 
@@ -1741,11 +1744,13 @@ main section[id] {
     font-size: 0.92rem;
   }
 
-  .header-inner > .btn-discord span {
+  .header-inner > .btn-discord span,
+  .nav-wrap > .btn-discord span {
     display: none;
   }
 
-  .header-inner > .btn-discord {
+  .header-inner > .btn-discord,
+  .nav-wrap > .btn-discord {
     width: 44px;
     height: 44px;
     padding: 0;
