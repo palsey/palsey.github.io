@@ -1,3 +1,14 @@
+// Clean URL: hide index.html in address bar
+(() => {
+  try {
+    const p = window.location.pathname;
+    if (p.endsWith('/index.html')) {
+      const clean = p.slice(0, -'/index.html'.length) + '/';
+      history.replaceState(null, '', clean + window.location.search + window.location.hash);
+    }
+  } catch (_) {}
+})();
+
 /* =========================================================
    FOREO RP — ОСНОВНЫЕ ССЫЛКИ, КОТОРЫЕ МОЖНО ИЗМЕНИТЬ:
    1) SERVER_IP        — IP сервера
