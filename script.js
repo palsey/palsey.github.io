@@ -345,3 +345,19 @@ if (statusBadge || statusText || statusHint || playerCount) {
   updateServerStatus();
   setInterval(updateServerStatus, 60000);
 }
+
+
+// Donate tabs
+document.querySelectorAll('.donate-tab[data-dtab]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const wrap = btn.closest('.donate-tabs-wrap');
+    if (!wrap) return;
+    const tab = btn.getAttribute('data-dtab');
+    wrap.querySelectorAll('.donate-tab').forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
+    wrap.querySelectorAll('.donate-tab-panel').forEach(p => p.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    btn.setAttribute('aria-selected','true');
+    const panel = wrap.querySelector('.donate-tab-panel[data-dpanel="' + tab + '"]');
+    if (panel) panel.classList.add('is-active');
+  });
+});

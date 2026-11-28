@@ -1850,3 +1850,19 @@ main section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Donate tabs */
+.donate-tabs-wrap { margin-top: 22px; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; background: rgba(255,255,255,.03); overflow: hidden; }
+.donate-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,.08); flex-wrap: wrap; }
+.donate-tab { flex: 1 1 140px; padding: 12px 14px; background: transparent; color: #b9c4d8; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.donate-tab.is-active { color: #ffd166; background: rgba(255,209,102,.08); }
+.donate-tab:hover { color: #fff; }
+.donate-tab-panel { display: none; padding: 16px; }
+.donate-tab-panel.is-active { display: block; }
+.donate-price-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.donate-price-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.18); }
+.donate-price-list .name { color: #e8eef9; }
+.donate-price-list .price { color: #ffd166; font-weight: 700; white-space: nowrap; }
+.donate-tab-note { margin: 12px 2px 0; color: #93a0b8; font-size: .92rem; line-height: 1.5; }
+.donate-tab-note code { background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; color: #fff; }

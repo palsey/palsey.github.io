@@ -381,10 +381,47 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"></use></svg>
               Пополнить баланс
             </a>
-            <a class="btn btn-secondary btn-lg" href="donate-services.html">
+            <a class="btn btn-secondary btn-lg" href="#donate-prices">
               Услуги и цены
             </a>
           </div>
+
+          <div class="donate-tabs-wrap" id="donate-prices">
+            <div class="donate-tabs" role="tablist" aria-label="Донат-услуги">
+              <button class="donate-tab is-active" type="button" role="tab" aria-selected="true" data-dtab="exchange">Обмен</button>
+              <button class="donate-tab" type="button" role="tab" aria-selected="false" data-dtab="docs">Документы</button>
+              <button class="donate-tab" type="button" role="tab" aria-selected="false" data-dtab="punish">Снятие наказаний</button>
+            </div>
+            <div class="donate-tab-panel is-active" data-dpanel="exchange">
+              <ul class="donate-price-list">
+                <li><span class="name">1 донат-монета</span><span class="price">100 игровой валюты</span></li>
+              </ul>
+              <p class="donate-tab-note">Обмен доступен в игре через <code>/shop</code>.</p>
+            </div>
+            <div class="donate-tab-panel" data-dpanel="docs">
+              <ul class="donate-price-list">
+                <li><span class="name">Медкарта</span><span class="price">49</span></li>
+                <li><span class="name">Лицензия на транспорт</span><span class="price">79</span></li>
+                <li><span class="name">Лицензия на оружие</span><span class="price">99</span></li>
+                <li><span class="name">Военный билет</span><span class="price">149</span></li>
+                <li><span class="name">Высшее образование</span><span class="price">299</span></li>
+                <li><span class="name">Смена RP-имени</span><span class="price">149</span></li>
+              </ul>
+              <p class="donate-tab-note">Покупка документов — в игровом GUI <code>/shop</code>.</p>
+            </div>
+            <div class="donate-tab-panel" data-dpanel="punish">
+              <ul class="donate-price-list">
+                <li><span class="name">Выйти из тюрьмы</span><span class="price">50</span></li>
+                <li><span class="name">Выйти из джайла</span><span class="price">50</span></li>
+                <li><span class="name">Снять мут чата</span><span class="price">50</span></li>
+                <li><span class="name">Снять голосовой мут</span><span class="price">50</span></li>
+                <li><span class="name">Снять 1 варн</span><span class="price">100</span></li>
+                <li><span class="name">Снятие временного бана</span><span class="price">250</span></li>
+              </ul>
+              <p class="donate-tab-note">Снятие временного бана можно купить с другого аккаунта; через DonationAlerts — сообщением <code>Ник разбан</code>.</p>
+            </div>
+          </div>
+
           <div class="donate-note">
             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg>
             <div><strong>Быстрая выдача</strong><span>Обычно 1–3 минуты после оплаты. Если были оффлайн — монеты начислятся при входе.</span></div>
@@ -396,7 +433,7 @@
             <span class="donate-step-num">1</span>
             <div>
               <h3>Укажи свой ник</h3>
-              <p>При оплате в DonationAlerts укажите точный игровой никнейм. Для быстрого временного разбана можно написать: <code>Ник разбан</code>.</p>
+              <p>При оплате в DonationAlerts укажите точный игровой никнейм. Для быстрого снятия временного бана можно написать: <code>Ник разбан</code>.</p>
             </div>
           </article>
           <article class="donate-step">
@@ -470,7 +507,7 @@
       <nav class="footer-links" aria-label="Ссылки в подвале">
         <a href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">Discord</a>
         <a href="https://www.donationalerts.com/r/pa1sey" data-config-href="donate" target="_blank" rel="noopener noreferrer">Донат</a>
-        <a href="donate-services.html">Услуги и цены</a>
+        <a href="#donate-prices">Услуги и цены</a>
         <a href="#video-guide">Видео-гайд</a>
         <a class="footer-agreement" href="user-agreement.html">Пользовательское соглашение</a>
       </nav>
