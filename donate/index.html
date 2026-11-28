@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="FOREO RP — донат-услуги и цены: документы, снятие наказаний, обмен донат-монет.">
+  <meta name="theme-color" content="#070b14">
+  <title>FOREO RP — Донат-услуги и цены</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .svc-hero{padding:132px 0 34px}
+    .svc-hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.08;margin:14px 0 16px}
+    .svc-hero .lead{max-width:760px;color:#b9c4d8;font-size:1.05rem;line-height:1.7}
+    .svc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .svc-note{margin-top:18px;color:#b9c4d8;line-height:1.7;max-width:900px}
+    .svc-note code,.svc-foot code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;color:#fff}
+    .svc-section{padding:24px 0 72px}
+    .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+    .svc-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;backdrop-filter:blur(6px)}
+    .svc-card h3{margin:0 0 8px;font-size:1.2rem}
+    .svc-card p{margin:0 0 14px;color:#b9c4d8;line-height:1.6;font-size:.95rem}
+    .svc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+    .svc-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(0,0,0,.18);align-items:center}
+    .svc-list .name{color:#e8eef9}
+    .svc-list .price{color:#ffd166;font-weight:700;white-space:nowrap}
+    .svc-foot{margin-top:22px;color:#93a0b8;line-height:1.7}
+  </style>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M12 2.6 20 6v6.2c0 4.8-3.2 8-8 9.2-4.8-1.2-8-4.4-8-9.2V6l8-3.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="#7a86d8" opacity="0.85" d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009a10.28 10.28 0 0 0 .371.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.418 2.157-2.418c1.21 0 2.176 1.094 2.157 2.418c0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.418 2.157-2.418c1.21 0 2.176 1.094 2.157 2.418c0 1.334-.947 2.419-2.157 2.419z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="../index.html#home" class="brand" aria-label="FOREO RP — на главную">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <span class="brand-text">FOREO <em>RP</em></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="../index.html#home" class="nav-link">Главная</a>
+        <a href="../index.html#donate" class="nav-link">Донат</a>
+        <a href="./" class="nav-link is-active">Услуги и цены</a>
+      </nav>
+      <a class="btn btn-small btn-discord" href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"></use></svg>
+        <span>Discord</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="svc-hero">
+      <div class="container">
+        <span class="section-kicker">Донат-магазин</span>
+        <h1>Донат-услуги и <span style="color:#ffd166">цены</span></h1>
+        <p class="lead">1 ₽ = 1 донат-монета. Пополните баланс через DonationAlerts, укажите свой ник в сообщении к донату, затем откройте <code>/shop</code> на сервере и купите нужную услугу.</p>
+        <div class="svc-actions">
+          <a class="btn btn-primary btn-lg" href="https://www.donationalerts.com/r/pa1sey" data-config-href="donate" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"></use></svg>
+            Быстро купить / Пополнить
+          </a>
+          <a class="btn btn-secondary btn-lg" href="../index.html#donate">Как работает донат</a>
+        </div>
+        <p class="svc-note">Для быстрого снятия временного бана через DonationAlerts можно написать в сообщении: <code>Ник разбан</code>. Для обычного пополнения просто укажите ваш игровой ник. После зачисления монет купите услугу в игре через <code>/shop</code>.</p>
+      </div>
+    </section>
+
+    <section class="svc-section">
+      <div class="container">
+        <div class="svc-grid">
+          <article class="svc-card">
+            <h3>Обмен валюты</h3>
+            <p>Донат-монеты можно обменять на игровую валюту в <code>/shop</code>.</p>
+            <ul class="svc-list">
+              <li><span class="name">1 донат-монета</span><span class="price">100 игровой валюты</span></li>
+            </ul>
+          </article>
+
+          <article class="svc-card">
+            <h3>Документы</h3>
+            <p>Покупка документов прямо в игровом GUI <code>/shop</code>.</p>
+            <ul class="svc-list">
+              <li><span class="name">Медкарта</span><span class="price">49</span></li>
+              <li><span class="name">Лицензия на транспорт</span><span class="price">79</span></li>
+              <li><span class="name">Лицензия на оружие</span><span class="price">99</span></li>
+              <li><span class="name">Военный билет</span><span class="price">149</span></li>
+              <li><span class="name">Высшее образование</span><span class="price">299</span></li>
+              <li><span class="name">Смена RP-имени</span><span class="price">149</span></li>
+            </ul>
+          </article>
+
+          <article class="svc-card">
+            <h3>Снятие наказаний</h3>
+            <p>Быстрое снятие наказаний за донат-монеты в <code>/shop</code>.</p>
+            <ul class="svc-list">
+              <li><span class="name">Выйти из тюрьмы</span><span class="price">50</span></li>
+              <li><span class="name">Выйти из джайла</span><span class="price">50</span></li>
+              <li><span class="name">Снять мут чата</span><span class="price">50</span></li>
+              <li><span class="name">Снять голосовой мут</span><span class="price">50</span></li>
+              <li><span class="name">Снять 1 варн</span><span class="price">100</span></li>
+              <li><span class="name">Снятие временного бана</span><span class="price">250</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="svc-foot">Цены указаны в донат-монетах (1 ₽ = 1 монета). Актуальные цены также видны в игре в <code>/shop</code>. Покупка услуг происходит в игровом GUI после зачисления монет. Снятие временного бана можно купить с другого аккаунта, указав ник забаненного игрока; через DonationAlerts — сообщением <code>Ник разбан</code>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <div>
+          <strong class="footer-brand-title">FOREO RP</strong>
+          <span>Твоя новая история в Minecraft</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Ссылки в подвале">
+        <a href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://www.donationalerts.com/r/pa1sey" data-config-href="donate" target="_blank" rel="noopener noreferrer">Донат</a>
+        <a href="./">Услуги и цены</a>
+        <a href="../index.html#video-guide">Видео-гайд</a>
+        <a class="footer-agreement" href="../user-agreement.html">Пользовательское соглашение</a>
+      </nav>
+      <p class="footer-legal">Foreo RP не связан с Mojang AB <span class="footer-release" data-release-label>· Релиз 4 декабря в 18:00</span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span id="toastText">IP скопирован!</span>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>
