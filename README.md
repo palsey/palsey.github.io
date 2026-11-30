@@ -13,10 +13,25 @@
 - `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png` — PNG-иконки вкладки.
 - `favicon.png` — PNG-версия иконки 512×512 с прозрачным фоном.
 - `apple-touch-icon.png` — иконка 180×180 для iOS и мобильных вкладок.
+- `manifest.webmanifest` — PWA-манифест с теми же иконками (вкладка/«Добавить на рабочий стол»).
+- `robots.txt` — разрешает индексацию и указывает обе карты сайта.
+- `sitemap.xml` — карта для `foreorp.ru`: главная, донат, соглашение.
+- `sitemap-online.xml` — такая же карта для `foreorp.online`.
 - `CNAME` — основной домен GitHub Pages: `foreorp.ru`.
 - `README.md` — эта инструкция.
 
 Фон и сетка сделаны на чистом CSS, внешних картинок и сборщиков нет.
+
+### Значок FOREO RP в Google: `foreorp.ru` и `foreorp.online`
+
+Чтобы в выдаче по запросу `foreorp.ru` **или** `foreorp.online` рядом с названием отображался значок:
+
+1. `favicon.ico` (16/32/48 px), `favicon-*.png`, `favicon.svg` и `favicon.png` должны лежать **в корне сайта** и быть доступны по `https://foreorp.ru/favicon.ico` и `https://foreorp.online/favicon.ico`. Оба домена берут файлы из **одного репозитория** `palsey.github.io` (`.online` через Cloudflare) — это уже сделано.
+2. В `<head>` добавлены `og:image`, `twitter:image` и JSON-LD `Organization.logo` с абсолютным адресом иконки. Небольшой inline-скрипт на страницах определяет домен и заменяет `https://foreorp.ru` на `https://foreorp.online`, когда сайт открыт на втором домене. Поэтому логотип в выдаче будет своим для каждого домена.
+3. Добавлены `canonical`, `robots.txt`, `sitemap.xml` (для `.ru`) и `sitemap-online.xml` (для `.online`), чтобы Google быстрее находил и переиндексировал страницы обоих доменов.
+4. После загрузки файлов проверь в браузере оба адреса: `https://foreorp.ru/favicon.ico` и `https://foreorp.online/favicon.ico` — ответ должен быть `200 OK`.
+5. В Google Search Console добавь **оба свойства**: `https://foreorp.ru` и `https://foreorp.online`. Это разные домены одного сайта, каждое свойство подтверждается отдельно. Затем «Проверка URL» → `https://foreorp.ru/` и `https://foreorp.online/` → «Запросить индексацию».
+6. Google обновляет favicon не мгновенно. Без Search Console гарантировать сроки появления значка нельзя — это зависит от перехода робота.
 
 ---
 
@@ -44,7 +59,7 @@ Discord-ссылка уже выставлена на `https://discord.gg/YjjSMt
 
 > Все значения уже финальные: IP, донат, ссылка на установщик `.exe` и встроенный видео-плеер работают без заглушек. Если заменить Video ID, плеер подхватит новое видео автоматически.
 
-В секции «Донат» указан курс: `1 ₽ = 300 монет` и `10 ₽ = 3000 монет` (монеты зачисляются на игровой баланс).
+В секции «Донат» указан курс: `1 ₽ = 1 донат-монета` и `1 монета = 100 игровой валюты` (обмен в `/shop`).
 
 Блок «Безопасность» показывает официальный релиз GitHub, открытый репозиторий и имя установщика `ForeoRP-Launcher-1.1.0-x64.exe`. Блоков с контрольными суммами на сайте больше нет: игроку достаточно скачать установщик с официальной страницы релиза.
 
@@ -63,7 +78,7 @@ Discord-ссылка уже выставлена на `https://discord.gg/YjjSMt
 ## 2. Загрузка на GitHub Pages
 
 1. Создайте публичный репозиторий с точным именем `palsey.github.io` (если его ещё нет).
-2. Распакуйте `foreorp-site-github.zip` и загрузите **всё его содержимое в корень репозитория**: `index.html`, `user-agreement.html`, `style.css`, `script.js`, иконки, `CNAME` и `README.md` должны лежать сразу в корне, без вложенной папки `site/`.
+2. Распакуйте `foreorp-site-github.zip` и загрузите **всё его содержимое в корень репозитория**: `index.html`, `user-agreement.html`, `style.css`, `script.js`, иконки, `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, `sitemap-online.xml`, `CNAME` и `README.md` должны лежать сразу в корне, без вложенной папки `site/`.
 3. В репозитории откройте **Settings → Pages**.
 4. В разделе **Build and deployment** выберите:
    - **Source:** `Deploy from a branch`;
@@ -124,30 +139,39 @@ Resolve-DnsName www.foreorp.ru -Type CNAME
 
 ---
 
-## 4. Привязка `foreorp.online`
+## 4. `foreorp.online` через Cloudflare (один репозиторий)
 
-Один GitHub Pages-сайт нормально обслуживает один основной apex-домен. Поэтому для `foreorp.online` есть два варианта.
+Второй репозиторий **не нужен**: оба домена открывают один и тот же GitHub Pages-сайт `palsey.github.io`. Сейчас `foreorp.ru` идёт напрямую через REG.ru, а `foreorp.online` — через Cloudflare (проксируется, IP вида `172.67.x.x` / `104.21.x.x`).
 
-### Вариант A — второй сайт GitHub Pages (рекомендуется для HTTPS)
+### 4.1 Cloudflare DNS
 
-1. Создайте второй репозиторий, например `foreorp-online`.
-2. Загрузите туда те же файлы из корня распакованного `foreorp-site-github.zip`.
-3. В `CNAME` второго репозитория напишите `foreorp.online`.
-4. **Settings → Pages → Custom domain** → `foreorp.online` → **Save**.
-5. В REG.ru для `foreorp.online` добавьте те же A/AAAA-записи на `@` и `CNAME www → USERNAME.github.io`.
-6. Включите **Enforce HTTPS** и для второго сайта.
+В личном кабинете Cloudflare → DNS для `foreorp.online`:
 
-### Вариант B — редирект через REG.ru
+| Тип | Имя | Значение | Proxy |
+|---|---|---|---|
+| CNAME | `@` | `palsey.github.io` | **Proxied** (оранжевое облако) |
+| CNAME | `www` | `palsey.github.io` | **Proxied** |
 
-Если второй сайт не нужен, в REG.ru можно настроить переадресацию:
+Вместо CNAME можно использовать четыре A-записи на `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` — но CNAME на `palsey.github.io` проще.
 
-- `foreorp.online` → `https://foreorp.ru`
-- `www.foreorp.online` → `https://foreorp.ru`
+### 4.2 Важно: Host для GitHub Pages
 
-Раздел обычно называется «Переадресация», «URL-редирект» или находится рядом с DNS-записями домена. Этот вариант проще, но корректный HTTPS-редирект зависит от настроек сертификата на стороне REG.ru.
+В репозитории `CNAME` содержит `foreorp.ru`, и GitHub Pages ждёт именно этот Host. Если Cloudflare передаст на origin `Host: foreorp.online`, GitHub может ответить `404 Site not found`. Поэтому в Cloudflare нужна **Transform Rule / Origin Rule**:
+
+- **If**: hostname equals `foreorp.online` **or** `www.foreorp.online`;
+- **Then**: **Rewrite Host header** → `foreorp.ru`.
+
+Если сайт сейчас уже открывается через `foreorp.online`, правило, скорее всего, настроено — просто проверь, что на origin уходит `Host: foreorp.ru`. SSL в Cloudflare лучше поставить **Full (strict)**: после подмены Host сертификат GitHub Pages для `foreorp.ru` совпадёт.
+
+### 4.3 Значок и индексация
+
+- Метаданные на страницах сами определяют домен по `location.hostname`: на `foreorp.online` `canonical`, `og:image`, `twitter:image` и логотип в JSON-LD автоматически становятся с адресом `https://foreorp.online`. Второй комплект HTML править не нужно.
+- Иконки берутся из того же репозитория: `https://foreorp.online/favicon.ico`, `/favicon.png` и т.д. После загрузки файлов сделай **Purge Everything** в Cloudflare, чтобы старый HTML не остался в кэше.
+- В Google Search Console добавь **два свойства**: `https://foreorp.ru` и `https://foreorp.online`. В первом укажи `sitemap.xml`, во втором — `sitemap-online.xml`.
+- Затем в обоих свойствах: «Проверка URL» → `/` → «Запросить индексацию». Значок в выдаче появится после того, как Google переиндексирует страницы.
 
 ---
 
 ## 5. Важное про доступы
 
-Файлы сайта готовы, но **фактическую привязку доменов нельзя выполнить отсюда**: нет входа в GitHub-аккаунт и нет доступа к личному кабинету REG.ru по ссылке из запроса. После внесения DNS-записей и сохранения домена в настройках GitHub Pages всё заработает автоматически.
+Файлы сайта готовы, но **фактическую загрузку и настройку доменов нельзя выполнить отсюда**: нет входа в GitHub-аккаунт, REG.ru и Cloudflare. После загрузки файлов в `palsey.github.io`, очистки кэша Cloudflare и запроса индексации в Search Console оба домена начнут показывать значок FOREO RP в Google.

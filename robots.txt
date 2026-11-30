@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://foreorp.ru/sitemap.xml
+Sitemap: https://foreorp.online/sitemap-online.xml

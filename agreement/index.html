@@ -6,6 +6,7 @@
   <meta name="description" content="Пользовательское соглашение FOREO RP — правила использования сайта, лаунчера и игрового сервера.">
   <meta name="theme-color" content="#070b14">
   <title>Пользовательское соглашение — FOREO RP</title>
+  <link rel="canonical" href="https://foreorp.ru/agreement/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
@@ -13,7 +14,70 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
   <link rel="shortcut icon" href="../favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FOREO RP">
+  <meta property="og:url" content="https://foreorp.ru/agreement/">
+  <meta property="og:title" content="Пользовательское соглашение — FOREO RP">
+  <meta property="og:description" content="Правила использования сайта, лаунчера и игрового сервера FOREO RP.">
+  <meta property="og:image" content="https://foreorp.ru/favicon.png">
+  <meta property="og:image:secure_url" content="https://foreorp.ru/favicon.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Пользовательское соглашение — FOREO RP">
+  <meta name="twitter:description" content="Правила использования сайта, лаунчера и игрового сервера FOREO RP.">
+  <meta name="twitter:image" content="https://foreorp.ru/favicon.png">
   <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://foreorp.ru/#organization",
+        "name": "FOREO RP",
+        "url": "https://foreorp.ru/",
+        "logo": {
+          "@type": "ImageObject",
+          "@id": "https://foreorp.ru/#logo",
+          "url": "https://foreorp.ru/favicon.png",
+          "contentUrl": "https://foreorp.ru/favicon.png",
+          "width": 512,
+          "height": 512,
+          "caption": "FOREO RP"
+        },
+        "image": { "@id": "https://foreorp.ru/#logo" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://foreorp.ru/agreement/#webpage",
+        "url": "https://foreorp.ru/agreement/",
+        "name": "Пользовательское соглашение — FOREO RP",
+        "inLanguage": "ru",
+        "isPartOf": { "@id": "https://foreorp.ru/#website" },
+        "publisher": { "@id": "https://foreorp.ru/#organization" }
+      }
+    ]
+  }
+  </script>
+  <script>
+  (function () {
+    var host = (location.hostname || '').toLowerCase();
+    if (host !== 'foreorp.online' && host !== 'www.foreorp.online') return;
+    var from = 'https://foreorp.ru';
+    var to = 'https://foreorp.online';
+    document.querySelectorAll('link[rel="canonical"]').forEach(function (el) { el.href = el.href.replace(from, to); });
+    ['og:url', 'og:image', 'og:image:secure_url'].forEach(function (prop) {
+      document.querySelectorAll('meta[property="' + prop + '"]').forEach(function (el) { el.content = el.content.replace(from, to); });
+    });
+    document.querySelectorAll('meta[name="twitter:image"]').forEach(function (el) { el.content = el.content.replace(from, to); });
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (el) {
+      el.textContent = el.textContent.replace(/https:\/\/foreorp\.ru/g, to);
+    });
+  })();
+  </script>
 </head>
 <body>
   <!-- Подложка на чистом CSS: как на главной странице, без внешних запросов. -->
