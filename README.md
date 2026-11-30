@@ -8,6 +8,7 @@
 - `user-agreement.html` — отдельная страница с пользовательским соглашением; открывается отдельной кнопкой «Пользовательское соглашение» в подвале.
 - `style.css` — тёмный дизайн, glassmorphism, неон, адаптив, сетка, градиент и рамка для видео.
 - `script.js` — конфиг, встраивание видео, живой статус сервера, копирование IP, тост, мобильное меню, автоскрытие надписи о релизе.
+- На главной есть блок «Системные требования» с минимальными и рекомендуемыми характеристиками ПК; лаунчер сам устанавливает Java 17, Minecraft и Forge.
 - `favicon.svg` — SVG-иконка FOREO RP для вкладки браузера.
 - `favicon.ico` — классическая иконка вкладки (16/32/48 px) для старых браузеров.
 - `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png` — PNG-иконки вкладки.
@@ -40,7 +41,9 @@
 Откройте `script.js`. В самом верху:
 
 ```js
-const SERVER_IP = "mc.foreorp.ru";
+const SERVER_IP_RU = "mc.foreorp.ru";
+const SERVER_IP_ONLINE = "mc.foreorp.online";
+const SERVER_IP = isOnlineDomain() ? SERVER_IP_ONLINE : SERVER_IP_RU;
 const DONATE_URL = "https://www.donationalerts.com/r/pa1sey";
 const LAUNCHER_EXE_URL = "https://github.com/palsey/foreorp-launcher/releases/download/v1.1.0/ForeoRP-Launcher-1.1.0-x64.exe";
 const GITHUB_URL = "https://github.com/palsey/foreorp-launcher/releases";
@@ -49,7 +52,7 @@ const VIDEO_GUIDE_URL = "https://youtu.be/_DD9a7ppbnY";
 
 Замените при необходимости:
 
-1. `SERVER_IP` — уже заполнен: `mc.foreorp.ru`. Он же уйдёт в API статуса `api.mcsrvstat.us/3/<IP>`.
+1. `SERVER_IP_RU` / `SERVER_IP_ONLINE` — адреса для двух доменов. Скрипт сам выбирает `mc.foreorp.online`, если сайт открыт на `foreorp.online`, и `mc.foreorp.ru` в остальных случаях. Выбранный адрес уходит в API статуса `api.mcsrvstat.us/3/<IP>`, показывается в блоке IP и копируется кнопкой. Для `mc.foreorp.online` нужна отдельная DNS-запись на тот же сервер, что и `mc.foreorp.ru`.
 2. `DONATE_URL` — уже заполнен ссылкой на Donation Alerts сервера: `https://www.donationalerts.com/r/pa1sey`.
 3. `LAUNCHER_EXE_URL` — ссылка «Скачать лаунчер»: установщик `.exe` со страницы релиза GitHub.
 4. `GITHUB_URL` — страница релизов GitHub (кнопка «Скачать с GitHub»).

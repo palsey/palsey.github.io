@@ -11,16 +11,26 @@
 
 /* =========================================================
    FOREO RP — ОСНОВНЫЕ ССЫЛКИ, КОТОРЫЕ МОЖНО ИЗМЕНИТЬ:
-   1) SERVER_IP        — IP сервера
-   2) DONATE_URL       — ссылка на сайт доната
-   3) LAUNCHER_EXE_URL — основная ссылка: установщик .exe
-   4) GITHUB_URL       — страница релизов GitHub
-   5) VIDEO_GUIDE_URL  — видео-гайд по установке
-   6) LAUNCHER_REPO_URL — репозиторий с исходным кодом лаунчера
+   1) SERVER_IP_RU     — IP для foreorp.ru
+   2) SERVER_IP_ONLINE — IP для foreorp.online
+   3) DONATE_URL       — ссылка на сайт доната
+   4) LAUNCHER_EXE_URL — основная ссылка: установщик .exe
+   5) GITHUB_URL       — страница релизов GitHub
+   6) VIDEO_GUIDE_URL  — видео-гайд по установке
+   7) LAUNCHER_REPO_URL — репозиторий с исходным кодом лаунчера
    Discord-ссылка уже указана ниже и менять её не нужно.
    ========================================================= */
 
-const SERVER_IP = "mc.foreorp.ru";
+const SERVER_IP_RU = "mc.foreorp.ru";
+const SERVER_IP_ONLINE = "mc.foreorp.online";
+
+// Сайт открыт на foreorp.online → показываем и проверяем mc.foreorp.online.
+function isOnlineDomain() {
+  const host = (window.location.hostname || "").toLowerCase();
+  return host === "foreorp.online" || host.endsWith(".foreorp.online");
+}
+
+const SERVER_IP = isOnlineDomain() ? SERVER_IP_ONLINE : SERVER_IP_RU;
 const DONATE_URL = "https://www.donationalerts.com/r/pa1sey";
 const LAUNCHER_EXE_URL = "https://github.com/palsey/foreorp-launcher/releases/download/v1.1.0/ForeoRP-Launcher-1.1.0-x64.exe";
 const GITHUB_URL = "https://github.com/palsey/foreorp-launcher/releases";
