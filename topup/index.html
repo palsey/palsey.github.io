@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Пополнение баланса FOREO RP через DonatePay: 1 ₽ = 1 донат-монета, автоматическое зачисление на игровой ник.">
+  <meta name="description" content="Донат и пополнение баланса FOREO RP через DonatePay: 1 ₽ = 1 донат-монета, автоматическое зачисление на игровой ник.">
   <meta name="theme-color" content="#070b14">
-  <title>FOREO RP — Пополнение баланса</title>
+  <title>FOREO RP — Донат и пополнение</title>
   <link rel="canonical" href="https://foreorp.ru/topup/">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FOREO RP">
   <meta property="og:url" content="https://foreorp.ru/topup/">
-  <meta property="og:title" content="FOREO RP — Пополнение баланса">
+  <meta property="og:title" content="FOREO RP — Донат и пополнение">
   <meta property="og:description" content="1 ₽ = 1 донат-монета. Оплата через DonatePay, автоматическое зачисление на игровой ник.">
   <meta property="og:image" content="https://foreorp.ru/favicon.png">
   <meta property="og:image:secure_url" content="https://foreorp.ru/favicon.png">
@@ -26,7 +26,7 @@
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="FOREO RP — Пополнение баланса">
+  <meta name="twitter:title" content="FOREO RP — Донат и пополнение">
   <meta name="twitter:description" content="1 ₽ = 1 донат-монета. Оплата через DonatePay, автоматическое зачисление на игровой ник.">
   <meta name="twitter:image" content="https://foreorp.ru/favicon.png">
   <link rel="stylesheet" href="../style.css">
@@ -86,13 +86,8 @@
     .comment-box .btn{min-height:42px;white-space:nowrap}
     .topup-pay{width:100%;margin-top:4px;font-size:1.03rem}
     .topup-safe{margin:12px 0 0;color:#8492a8;font-size:.8rem;line-height:1.5;text-align:center}
-    .topup-fallback{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03)}
-    .topup-fallback summary{cursor:pointer;color:#aab6ca;font-size:.86rem;font-weight:700;list-style:none}
-    .topup-fallback summary::-webkit-details-marker{display:none}
-    .topup-fallback summary::after{content:"+";float:right;color:#8b5cf6;font-weight:900}
-    .topup-fallback[open] summary::after{content:"–"}
-    .topup-fallback p{margin:10px 0;color:#8b99b0;font-size:.84rem;line-height:1.5}
-    .topup-fallback .comment-box{margin-bottom:0}
+    .dp-widget-wrap{width:100%;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+    .dp-widget-wrap iframe{display:block;width:100%;max-width:100%;min-height:312px;border:0;background:transparent}
     .topup-side{display:flex;flex-direction:column;gap:14px}
     .side-card{padding:20px;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
     .side-card h3{margin:0 0 10px;font-size:1.02rem}
@@ -158,9 +153,8 @@
       </button>
       <nav class="nav" id="mainNav" aria-label="Основная навигация">
         <a href="../" class="nav-link">Главная</a>
-        <a href="../#donate" class="nav-link">Донат</a>
+        <a href="./" class="nav-link is-active">Донат</a>
         <a href="../donate/" class="nav-link">Услуги и цены</a>
-        <a href="./" class="nav-link is-active">Пополнение</a>
       </nav>
       <a class="btn btn-small btn-discord" href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"></use></svg>
@@ -173,11 +167,10 @@
     <section class="topup-hero">
       <div class="container">
         <div class="topup-head">
-          <span class="section-kicker">Пополнение баланса</span>
+          <span class="section-kicker">Донат и пополнение</span>
           <h1>Пополни <span>донат-монеты</span> за минуту</h1>
           <p class="lead">
-            1 ₽ = 1 донат-монета. Укажите ник и сумму один раз — на странице DonatePay они
-            подставятся автоматически. Останется выбрать способ оплаты, а монеты придут на игровой ник.
+            1 ₽ = 1 донат-монета. Введите ник и сумму — на странице DonatePay они подставятся автоматически. Останется только выбрать способ оплаты.
           </p>
           <div class="topup-badges">
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Ник и сумма — автоматически</span>
@@ -236,24 +229,19 @@
               <span class="num">3</span>
               <div>
                 <h2>Осталось оплатить</h2>
-                <p>Ник и сумма уже будут вписаны в форму DonatePay. Выберите способ оплаты и подтвердите платёж.</p>
+                <p>Нажмите кнопку ниже — откроется DonatePay с уже заполненными ником, суммой и комментарием. Вам останется только выбрать способ оплаты.</p>
               </div>
+            </div>
+
+            <div class="comment-box" style="margin-bottom:14px">
+              <code id="payComment">FOREO RP | Ник: Steve</code>
             </div>
 
             <button class="btn btn-primary btn-lg topup-pay" type="submit" id="payBtn">
               Перейти к оплате
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </button>
-            <p class="topup-safe">Откроется защищённая страница DonatePay с уже заполненными ником и суммой. Мы не получаем и не храним данные вашей карты.</p>
-
-            <details class="topup-fallback">
-              <summary>Если DonatePay не подставил ник</summary>
-              <p>Скопируйте строку и вставьте её в поле «Имя» или «Сообщение» на DonatePay.</p>
-              <div class="comment-box">
-                <code id="payComment">FOREO RP | Ник: Steve</code>
-                <button type="button" class="btn btn-secondary" id="copyComment">Копировать</button>
-              </div>
-            </details>
+            <p class="topup-safe">Откроется защищённая страница DonatePay с уже заполненными данными. Мы не получаем и не храним данные вашей карты.</p>
           </form>
 
           <aside class="topup-side">
@@ -298,8 +286,8 @@
             <p>Обычно 1–2 минуты после успешной оплаты. Плагин проверяет платежи автоматически. Если вы были не в сети, монеты начислятся при следующем входе.</p>
           </details>
           <details>
-            <summary>Что писать в поле «Имя» на DonatePay?</summary>
-            <p>Ничего — ник и сумма подставляются в ссылку автоматически. Если поле вдруг осталось пустым, введите свой игровой ник вручную, например <code>Steve</code>, или вставьте строку <code>FOREO RP | Ник: Steve</code> в комментарий.</p>
+            <summary>Что писать на DonatePay?</summary>
+            <p>Ничего — ник, сумма и комментарий подставляются автоматически по ссылке. Вам остаётся только выбрать способ оплаты и подтвердить платёж.</p>
           </details>
           <details>
             <summary>Можно ли оплатить с другого аккаунта?</summary>
@@ -325,7 +313,7 @@
       </div>
       <nav class="footer-links" aria-label="Ссылки в подвале">
         <a href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a href="./">Пополнение</a>
+        <a href="./">Донат</a>
         <a href="../donate/">Услуги и цены</a>
         <a href="../#video-guide">Видео-гайд</a>
         <a class="footer-agreement" href="../agreement/">Пользовательское соглашение</a>
@@ -432,10 +420,6 @@
         el.classList.toggle('is-active', el.getAttribute('data-amount') === amount);
       });
       updateSummary();
-    });
-
-    document.getElementById('copyComment').addEventListener('click', function () {
-      copyText(payComment.textContent, 'Комментарий скопирован!');
     });
 
     form.addEventListener('submit', function (event) {
