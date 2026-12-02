@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Донат и пополнение баланса FOREO RP через DonatePay: 1 ₽ = 1 донат-монета, автоматическое зачисление на игровой ник.">
+  <meta name="theme-color" content="#070b14">
+  <title>FOREO RP — Донат и пополнение</title>
+  <link rel="canonical" href="https://foreorp.ru/payment/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../favicon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FOREO RP">
+  <meta property="og:url" content="https://foreorp.ru/payment/">
+  <meta property="og:title" content="FOREO RP — Донат и пополнение">
+  <meta property="og:description" content="1 ₽ = 1 донат-монета. Оплата через DonatePay, автоматическое зачисление на игровой ник.">
+  <meta property="og:image" content="https://foreorp.ru/favicon.png">
+  <meta property="og:image:secure_url" content="https://foreorp.ru/favicon.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FOREO RP — Донат и пополнение">
+  <meta name="twitter:description" content="1 ₽ = 1 донат-монета. Оплата через DonatePay, автоматическое зачисление на игровой ник.">
+  <meta name="twitter:image" content="https://foreorp.ru/favicon.png">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+  (function () {
+    var host = (location.hostname || '').toLowerCase();
+    if (host !== 'foreorp.online' && host !== 'www.foreorp.online') return;
+    var from = 'https://foreorp.ru';
+    var to = 'https://foreorp.online';
+    document.querySelectorAll('link[rel="canonical"]').forEach(function (el) { el.href = el.href.replace(from, to); });
+    ['og:url', 'og:image', 'og:image:secure_url'].forEach(function (prop) {
+      document.querySelectorAll('meta[property="' + prop + '"]').forEach(function (el) { el.content = el.content.replace(from, to); });
+    });
+    document.querySelectorAll('meta[name="twitter:image"]').forEach(function (el) { el.content = el.content.replace(from, to); });
+  })();
+  </script>
+  <style>
+    .topup-hero{padding:128px 0 64px}
+    .topup-head{max-width:820px;margin:0 0 34px}
+    .topup-head h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.06;margin:14px 0 18px;letter-spacing:-.02em}
+    .topup-head h1 span{background:linear-gradient(120deg,#c4b5fd,#8b5cf6 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .topup-head .lead{max-width:720px;color:#b9c4d8;font-size:1.05rem;line-height:1.7}
+    .topup-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    .topup-badges span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#c8d3e6;font-size:.85rem;font-weight:600}
+    .topup-badges svg{width:16px;height:16px;color:#34d399}
+    .topup-layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(300px,.86fr);gap:22px;align-items:start}
+    .topup-card{position:relative;padding:26px;border-radius:24px;background:linear-gradient(160deg,rgba(24,33,55,.9),rgba(12,18,32,.94));border:1px solid rgba(255,255,255,.1);box-shadow:0 28px 80px rgba(0,0,0,.42);overflow:hidden}
+    .topup-card::before{content:"";position:absolute;inset:-1px -1px auto;height:2px;background:linear-gradient(90deg,transparent,#8b5cf6,#22d3ee,transparent);opacity:.8}
+    .topup-step{display:flex;gap:12px;align-items:flex-start;margin:26px 0 14px}
+    .topup-step:first-child{margin-top:0}
+    .topup-step .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#8b5cf6,#22d3ee);color:#090d17;font-weight:900;font-size:.9rem;flex:0 0 auto;box-shadow:0 8px 20px rgba(139,92,246,.3)}
+    .topup-step h2{margin:0 0 3px;font-size:1.06rem}
+    .topup-step p{margin:0;color:#93a0b8;font-size:.9rem;line-height:1.5}
+    .field{display:block;margin:0 0 16px}
+    .field > span{display:block;margin-bottom:7px;color:#dbe4f5;font-size:.9rem;font-weight:700}
+    .field small{display:block;margin-top:7px;color:#8b99b0;font-size:.8rem;line-height:1.45}
+    .field input{width:100%;min-height:50px;padding:12px 15px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:rgba(3,7,16,.55);color:#f2f6ff;font:inherit;font-size:1rem;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+    .field input::placeholder{color:#64748b}
+    .field input:focus{border-color:rgba(34,211,238,.7);box-shadow:0 0 0 3px rgba(34,211,238,.13)}
+    .field input.is-invalid{border-color:rgba(251,113,133,.75);box-shadow:0 0 0 3px rgba(251,113,133,.12)}
+    .field-row{display:flex;gap:10px}
+    .field-row input{flex:1;min-width:0}
+    .field-row .btn{min-height:50px;white-space:nowrap}
+    .amount-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+    .amount-chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#eaf0ff;font:inherit;font-size:1rem;font-weight:800;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease}
+    .amount-chip small{color:#93a0b8;font-size:.76rem;font-weight:600}
+    .amount-chip:hover{transform:translateY(-1px);border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.11)}
+    .amount-chip.is-active{border-color:rgba(34,211,238,.75);background:linear-gradient(145deg,rgba(139,92,246,.24),rgba(34,211,238,.14));box-shadow:0 10px 28px rgba(34,211,238,.16)}
+    .amount-chip.is-active small{color:#c8f6ff}
+    .topup-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 4px}
+    .topup-summary div{padding:14px 15px;border-radius:14px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.07)}
+    .topup-summary span{display:block;color:#93a0b8;font-size:.8rem;font-weight:600;margin-bottom:3px}
+    .topup-summary strong{font-size:1.28rem;color:#ffd166}
+    .topup-summary div:last-child strong{color:#7ce7ff}
+    .comment-box{display:flex;gap:10px;align-items:center;padding:10px 10px 10px 14px;border-radius:14px;background:rgba(3,7,16,.6);border:1px dashed rgba(139,92,246,.45);margin-bottom:18px}
+    .comment-box code{flex:1;min-width:0;color:#d7c9ff;font-size:.93rem;overflow-wrap:anywhere;line-height:1.45}
+    .comment-box .btn{min-height:42px;white-space:nowrap}
+    .topup-pay{width:100%;margin-top:4px;font-size:1.03rem}
+    .topup-safe{margin:12px 0 0;color:#8492a8;font-size:.8rem;line-height:1.5;text-align:center}
+    .dp-widget-wrap{width:100%;overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+    .dp-widget-wrap iframe{display:block;width:100%;max-width:100%;min-height:312px;border:0;background:transparent}
+    .topup-side{display:flex;flex-direction:column;gap:14px}
+    .side-card{padding:20px;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
+    .side-card h3{margin:0 0 10px;font-size:1.02rem}
+    .side-card p,.side-card li{color:#aab6ca;font-size:.9rem;line-height:1.6}
+    .side-card p{margin:0 0 12px}
+    .side-accent{background:linear-gradient(155deg,rgba(139,92,246,.18),rgba(34,211,238,.08));border-color:rgba(139,92,246,.3)}
+    .mini-steps{list-style:none;counter-reset:s;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+    .mini-steps li{position:relative;padding-left:30px;counter-increment:s}
+    .mini-steps li::before{content:counter(s);position:absolute;left:0;top:1px;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:7px;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.35);color:#8bedff;font-size:.72rem;font-weight:900}
+    .side-links{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+    .side-links a{color:#ffd166;text-decoration:none;font-size:.9rem;font-weight:700}
+    .side-links a:hover{text-decoration:underline}
+    .topup-faq{padding:10px 0 80px}
+    .topup-faq h2{margin:0 0 16px;font-size:clamp(1.4rem,3vw,2rem)}
+    .faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+    .faq-grid details{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+    .faq-grid summary{cursor:pointer;font-weight:750;color:#e9effa;list-style:none}
+    .faq-grid summary::-webkit-details-marker{display:none}
+    .faq-grid summary::after{content:"+";float:right;color:#8b5cf6;font-weight:900}
+    .faq-grid details[open] summary::after{content:"–"}
+    .faq-grid p{margin:10px 0 0;color:#aab6ca;font-size:.9rem;line-height:1.6}
+    .faq-grid code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;color:#fff}
+    @media (max-width:960px){
+      .topup-layout{grid-template-columns:1fr}
+      .topup-side{display:grid;grid-template-columns:1fr 1fr}
+      .side-card:last-child{grid-column:1/-1}
+    }
+    @media (max-width:620px){
+      .topup-hero{padding:104px 0 44px}
+      .topup-card{padding:20px}
+      .amount-grid{grid-template-columns:1fr 1fr}
+      .field-row{flex-direction:column}
+      .field-row .btn{width:100%}
+      .topup-summary{grid-template-columns:1fr}
+      .topup-side{grid-template-columns:1fr}
+      .side-card:last-child{grid-column:auto}
+      .comment-box{flex-direction:column;align-items:stretch}
+      .comment-box .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-logo" viewBox="0 0 24 24">
+      <path d="M12 2.6 20 6v6.2c0 4.8-3.2 8-8 9.2-4.8-1.2-8-4.4-8-9.2V6l8-3.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M9.2 8.2h6.2v2H11v1.8h3.8v2H11v3.2H9.2V8.2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="#7a86d8" opacity="0.85" d="M20.317 4.369a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009a10.28 10.28 0 0 0 .371.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.418 2.157-2.418c1.21 0 2.176 1.094 2.157 2.418c0 1.334-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.418 2.157-2.418c1.21 0 2.176 1.094 2.157 2.418c0 1.334-.947 2.419-2.157 2.419z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 5h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.5" fill="currentColor"/><circle cx="17" cy="19" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.6v4.9l3.2 1.9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5.5-5.5L18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="FOREO RP — на главную">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <span class="brand-text">FOREO <em>RP</em></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="../" class="nav-link">Главная</a>
+        <a href="./" class="nav-link is-active">Донат</a>
+        <a href="../donate/" class="nav-link">Услуги и цены</a>
+      </nav>
+      <a class="btn btn-small btn-discord" href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"></use></svg>
+        <span>Discord</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="topup-hero">
+      <div class="container">
+        <div class="topup-head">
+          <span class="section-kicker">Донат и пополнение</span>
+          <h1>Пополни <span>донат-монеты</span> за минуту</h1>
+          <p class="lead">
+            1 ₽ = 1 донат-монета. Выберите сумму, в форме DonatePay ниже напишите свой игровой ник в комментарии к оплате — и оплатите. Монеты зачислятся автоматически.
+          </p>
+          <div class="topup-badges">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Оплата прямо на сайте</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg> Обычно 1–2 минуты</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"></use></svg> 1 ₽ = 1 ДМ</span>
+          </div>
+        </div>
+
+        <div class="topup-layout">
+          <form class="topup-card" id="topupForm" novalidate>
+            <div class="topup-step">
+              <span class="num">1</span>
+              <div>
+                <h2>Сумма пополнения</h2>
+                <p>Выберите готовую сумму или введите свою.</p>
+              </div>
+            </div>
+
+            <div class="amount-grid" id="amountGrid" role="group" aria-label="Быстрый выбор суммы">
+              <button type="button" class="amount-chip is-active" data-amount="100">100 ₽<small>100 ДМ</small></button>
+              <button type="button" class="amount-chip" data-amount="300">300 ₽<small>300 ДМ</small></button>
+              <button type="button" class="amount-chip" data-amount="500">500 ₽<small>500 ДМ</small></button>
+              <button type="button" class="amount-chip" data-amount="1000">1 000 ₽<small>1 000 ДМ</small></button>
+              <button type="button" class="amount-chip" data-amount="2000">2 000 ₽<small>2 000 ДМ</small></button>
+              <button type="button" class="amount-chip" data-amount="5000">5 000 ₽<small>5 000 ДМ</small></button>
+            </div>
+
+            <label class="field" for="customAmount">
+              <span>Своя сумма, ₽</span>
+              <input id="customAmount" name="amount" type="number" inputmode="numeric" min="100" max="100000" step="1" placeholder="500" value="100">
+              <small>Минимум 100 ₽. Сумма подставится в виджет DonatePay автоматически.</small>
+            </label>
+
+            <div class="topup-summary" aria-live="polite">
+              <div><span>К оплате</span><strong id="sumRub">100 ₽</strong></div>
+              <div><span>Зачислим</span><strong id="sumDm">100 ДМ</strong></div>
+            </div>
+
+            <div class="topup-step">
+              <span class="num">2</span>
+              <div>
+                <h2>Оплатите через DonatePay</h2>
+                <p>В поле <strong>«Комментарий к оплате»</strong> в форме ниже напишите только ваш игровой ник, например <code>Steve</code>. Сумма уже выбрана выше.</p>
+              </div>
+            </div>
+
+            <div class="dp-widget-wrap">
+              <iframe id="dpWidget" src="https://widget.donatepay.ru/widgets/page/b7b08d6f5c0122bf738b4178c266b6a3663a3df0d223120713b4498c6eaf98c4?widget_id=7979444&sum=100" width="1140" height="312" frameborder="0" loading="lazy" title="Оплата через DonatePay"></iframe>
+            </div>
+            <p class="topup-safe">Оплата проходит через защищённую форму DonatePay. Мы не получаем и не храним данные вашей карты.</p>
+          </form>
+
+          <aside class="topup-side">
+            <article class="side-card">
+              <h3>Как это работает</h3>
+              <ol class="mini-steps">
+                <li>Выберите сумму на этой странице.</li>
+                <li>В форме DonatePay ниже напишите свой игровой ник в поле «Комментарий к оплате».</li>
+                <li>Выберите способ оплаты и подтвердите платёж.</li>
+                <li>После оплаты ДМ придут автоматически за 1–2 минуты.</li>
+              </ol>
+            </article>
+
+            <article class="side-card side-accent">
+              <h3>Куда потратить ДМ</h3>
+              <p>Обмен на игровую валюту, документы, снятие наказаний и создание семьи — всё в игровом <code>/shop</code>.</p>
+              <div class="side-links">
+                <a href="../donate/">Посмотреть услуги и цены →</a>
+                <a href="../#donate">Как работает донат →</a>
+              </div>
+            </article>
+
+            <article class="side-card">
+              <h3>Монеты не пришли?</h3>
+              <p>Проверьте, что ник указан точно и без лишних символов. Если платёж прошёл, а баланс пуст — откройте тикет в Discord, приложив сумму и время оплаты.</p>
+              <a class="btn btn-discord btn-small" href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-discord"></use></svg>
+                <span>Открыть Discord</span>
+              </a>
+            </article>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="topup-faq">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="faq-grid">
+          <details>
+            <summary>Как быстро приходят донат-монеты?</summary>
+            <p>Обычно 1–2 минуты после успешной оплаты. Плагин проверяет платежи автоматически. Если вы были не в сети, монеты начислятся при следующем входе.</p>
+          </details>
+          <details>
+            <summary>Что писать в комментарии к оплате?</summary>
+            <p>Просто ваш игровой ник, например <code>Steve</code>. Этого достаточно, чтобы монеты зачислились на правильный аккаунт.</p>
+          </details>
+          <details>
+            <summary>Можно ли оплатить с другого аккаунта?</summary>
+            <p>Да. Главное — указать ник игрока, которому нужно зачислить монеты. Для снятия временного бана напишите в комментарии <code>Ник разбан</code>.</p>
+          </details>
+          <details>
+            <summary>Где посмотреть баланс и цены?</summary>
+            <p>Баланс и покупки — в игре командой <code>/shop</code>. Полный список цен есть на странице <a href="../donate/" style="color:#ffd166;">«Услуги и цены»</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"></use></svg></span>
+        <div>
+          <strong class="footer-brand-title">FOREO RP</strong>
+          <span>Твоя новая история в Minecraft</span>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Ссылки в подвале">
+        <a href="https://discord.gg/YjjSMtzjgp" data-config-href="discord" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="./">Донат</a>
+        <a href="../donate/">Услуги и цены</a>
+        <a href="../#video-guide">Видео-гайд</a>
+        <a class="footer-agreement" href="../agreement/">Пользовательское соглашение</a>
+      </nav>
+      <p class="footer-legal">Foreo RP не связан с Mojang AB <span class="footer-release" data-release-label>· Релиз 4 декабря в 18:00</span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span id="toastText">Готово!</span>
+  </div>
+
+  <script src="../script.js"></script>
+  <script>
+  (function () {
+    var form = document.getElementById('topupForm');
+    var amountInput = document.getElementById('customAmount');
+    var amountGrid = document.getElementById('amountGrid');
+    var sumRub = document.getElementById('sumRub');
+    var sumDm = document.getElementById('sumDm');
+    var dpWidget = document.getElementById('dpWidget');
+    var dpWidgetBase = 'https://widget.donatepay.ru/widgets/page/b7b08d6f5c0122bf738b4178c266b6a3663a3df0d223120713b4498c6eaf98c4?widget_id=7979444&sum=';
+
+    function fmt(n) {
+      return new Intl.NumberFormat('ru-RU').format(n);
+    }
+
+    function getAmount() {
+      var n = Math.floor(Number(amountInput.value));
+      if (!isFinite(n) || n < 1) n = 0;
+      if (n > 100000) n = 100000;
+      return n;
+    }
+
+    function getWidgetAmount() {
+      var amount = getAmount();
+      return amount >= 100 ? amount : 100;
+    }
+
+    function updateSummary() {
+      var amount = getAmount();
+      sumRub.textContent = amount > 0 ? fmt(amount) + ' ₽' : '—';
+      sumDm.textContent = amount > 0 ? fmt(amount) + ' ДМ' : '—';
+      if (dpWidget) {
+        var widgetAmount = getWidgetAmount();
+        var nextSrc = dpWidgetBase + widgetAmount;
+        if (dpWidget.getAttribute('src') !== nextSrc) dpWidget.setAttribute('src', nextSrc);
+      }
+    }
+
+    amountGrid.addEventListener('click', function (event) {
+      var chip = event.target.closest('.amount-chip');
+      if (!chip) return;
+      amountGrid.querySelectorAll('.amount-chip').forEach(function (el) { el.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      amountInput.value = chip.getAttribute('data-amount');
+      updateSummary();
+    });
+
+    amountInput.addEventListener('input', function () {
+      var amount = String(getAmount());
+      amountGrid.querySelectorAll('.amount-chip').forEach(function (el) {
+        el.classList.toggle('is-active', el.getAttribute('data-amount') === amount);
+      });
+      updateSummary();
+    });
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+    });
+
+    updateSummary();
+  })();
+  </script>
+</body>
+</html>

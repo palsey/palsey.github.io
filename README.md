@@ -5,7 +5,7 @@
 ## Что лежит в архиве
 
 - `index.html` — разметка, секции, встроенный видео-плеер, блок о безопасной загрузке, inline SVG-иконки.
-- `topup/index.html` — страница пополнения через DonatePay: ник, пресеты суммы, расчёт донат-монет и переход к оплате с автоматически заполненными ником и суммой.
+- `payment/index.html` — страница пополнения через DonatePay: ник, пресеты суммы, расчёт донат-монет и переход к оплате с автоматически заполненными ником и суммой.
 - `donate/index.html` — услуги, цены и инструкция по покупке в `/shop`.
 - `user-agreement.html` — отдельная страница с пользовательским соглашением; открывается отдельной кнопкой «Пользовательское соглашение» в подвале.
 - `style.css` — тёмный дизайн, glassmorphism, неон, адаптив, сетка, градиент и рамка для видео.
@@ -46,7 +46,7 @@
 const SERVER_IP_RU = "mc.foreorp.ru";
 const SERVER_IP_ONLINE = "mc.foreorp.online";
 const SERVER_IP = isOnlineDomain() ? SERVER_IP_ONLINE : SERVER_IP_RU;
-const DONATE_URL = (isOnlineDomain() ? "https://foreorp.online" : "https://foreorp.ru") + "/topup/";
+const DONATE_URL = (isOnlineDomain() ? "https://foreorp.online" : "https://foreorp.ru") + "/payment/";
 const DONATEPAY_URL = "https://new.donatepay.ru/donate/1546093";
 const LAUNCHER_EXE_URL = "https://github.com/palsey/foreorp-launcher/releases/download/v1.1.0/ForeoRP-Launcher-1.1.0-x64.exe";
 const GITHUB_URL = "https://github.com/palsey/foreorp-launcher/releases";
@@ -56,7 +56,7 @@ const VIDEO_GUIDE_URL = "https://youtu.be/_DD9a7ppbnY";
 Замените при необходимости:
 
 1. `SERVER_IP_RU` / `SERVER_IP_ONLINE` — адреса для двух доменов. Скрипт сам выбирает `mc.foreorp.online`, если сайт открыт на `foreorp.online`, и `mc.foreorp.ru` в остальных случаях. Выбранный адрес уходит в API статуса `api.mcsrvstat.us/3/<IP>`, показывается в блоке IP и копируется кнопкой. Для `mc.foreorp.online` нужна отдельная DNS-запись на тот же сервер, что и `mc.foreorp.ru`.
-2. `DONATE_URL` — страница пополнения на этом же сайте: `/topup/`. Домен подставляется автоматически (`foreorp.ru` или `foreorp.online`).
+2. `DONATE_URL` — страница пополнения на этом же сайте: `/payment/`. Домен подставляется автоматически (`foreorp.ru` или `foreorp.online`).
 3. `DONATEPAY_URL` — публичная страница оплаты DonatePay: `https://new.donatepay.ru/donate/1546093`. Это не секретный ключ; API-токен хранится только в `config.yml` плагина на сервере.
 4. `LAUNCHER_EXE_URL` — ссылка «Скачать лаунчер»: установщик `.exe` со страницы релиза GitHub.
 5. `GITHUB_URL` — страница релизов GitHub (кнопка «Скачать с GitHub»).
@@ -70,9 +70,9 @@ Discord-ссылка уже выставлена на `https://discord.gg/YjjSMt
 
 ### Донат только через DonatePay
 
-DonationAlerts в плагине отключён (`donationalerts.enabled: false`), донат идёт только через DonatePay. Пункт меню «Донат» ведёт на отдельную страницу `/topup/`.
+DonationAlerts в плагине отключён (`donationalerts.enabled: false`), донат идёт только через DonatePay. Пункт меню «Донат» ведёт на отдельную страницу `/payment/`.
 
-Страница `/topup/` — это отдельная страница доната с встроенным виджетом DonatePay. Сумма выбирается на странице и передаётся в виджет, а в поле «Комментарий к оплате» игрок пишет свой игровой ник.
+Страница `/payment/` — это отдельная страница доната с встроенным виджетом DonatePay. Сумма выбирается на странице и передаётся в виджет, а в поле «Комментарий к оплате» игрок пишет свой игровой ник.
 
 1. Игрок выбирает сумму.
 2. В форме DonatePay пишет свой игровой ник в «Комментарий к оплате» (просто ник, например `Steve`).

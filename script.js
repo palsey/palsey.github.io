@@ -32,7 +32,7 @@ function isOnlineDomain() {
 
 const SERVER_IP = isOnlineDomain() ? SERVER_IP_ONLINE : SERVER_IP_RU;
 // Страница пополнения на этом же сайте. Домен выбирается автоматически.
-const DONATE_URL = (isOnlineDomain() ? "https://foreorp.online" : "https://foreorp.ru") + "/topup/";
+const DONATE_URL = (isOnlineDomain() ? "https://foreorp.online" : "https://foreorp.ru") + "/payment/";
 // Публичная страница оплаты DonatePay. Это не секретный ключ, его можно хранить в JS.
 const DONATEPAY_URL = "https://new.donatepay.ru/donate/1546093";
 const LAUNCHER_EXE_URL = "https://github.com/palsey/foreorp-launcher/releases/download/v1.1.0/ForeoRP-Launcher-1.1.0-x64.exe";
@@ -384,5 +384,18 @@ document.querySelectorAll('.donate-tab[data-dtab]').forEach(btn => {
     btn.setAttribute('aria-selected','true');
     const panel = wrap.querySelector('.donate-tab-panel[data-dpanel="' + tab + '"]');
     if (panel) panel.classList.add('is-active');
+  });
+});
+
+// Video guide smooth scroll
+document.querySelectorAll('a[href="#video-guide"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var target = document.getElementById('video-guide');
+    if (!target) return;
+    e.preventDefault();
+    var header = document.querySelector('.site-header');
+    var offset = header ? header.getBoundingClientRect().height + 16 : 80;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   });
 });
