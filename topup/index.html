@@ -86,6 +86,13 @@
     .comment-box .btn{min-height:42px;white-space:nowrap}
     .topup-pay{width:100%;margin-top:4px;font-size:1.03rem}
     .topup-safe{margin:12px 0 0;color:#8492a8;font-size:.8rem;line-height:1.5;text-align:center}
+    .topup-fallback{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03)}
+    .topup-fallback summary{cursor:pointer;color:#aab6ca;font-size:.86rem;font-weight:700;list-style:none}
+    .topup-fallback summary::-webkit-details-marker{display:none}
+    .topup-fallback summary::after{content:"+";float:right;color:#8b5cf6;font-weight:900}
+    .topup-fallback[open] summary::after{content:"–"}
+    .topup-fallback p{margin:10px 0;color:#8b99b0;font-size:.84rem;line-height:1.5}
+    .topup-fallback .comment-box{margin-bottom:0}
     .topup-side{display:flex;flex-direction:column;gap:14px}
     .side-card{padding:20px;border-radius:20px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)}
     .side-card h3{margin:0 0 10px;font-size:1.02rem}
@@ -169,11 +176,11 @@
           <span class="section-kicker">Пополнение баланса</span>
           <h1>Пополни <span>донат-монеты</span> за минуту</h1>
           <p class="lead">
-            1 ₽ = 1 донат-монета. Оплата проходит через DonatePay, а монеты автоматически
-            зачисляются на ваш игровой ник — даже если вы сейчас не в игре.
+            1 ₽ = 1 донат-монета. Укажите ник и сумму один раз — на странице DonatePay они
+            подставятся автоматически. Останется выбрать способ оплаты, а монеты придут на игровой ник.
           </p>
           <div class="topup-badges">
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Автоначисление</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Ник и сумма — автоматически</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg> Обычно 1–2 минуты</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"></use></svg> 1 ₽ = 1 ДМ</span>
           </div>
@@ -193,7 +200,6 @@
               <span>Ник в Minecraft</span>
               <div class="field-row">
                 <input id="nick" name="nick" type="text" placeholder="Steve" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false">
-                <button type="button" class="btn btn-secondary" id="copyNick">Копировать</button>
               </div>
               <small id="nickHint">3–16 символов: латинские буквы, цифры и <code>_</code>.</small>
             </label>
@@ -218,7 +224,7 @@
             <label class="field" for="customAmount">
               <span>Своя сумма, ₽</span>
               <input id="customAmount" name="amount" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="500" value="100">
-              <small>Минимум 1 ₽. Эту же сумму укажите на странице DonatePay — она не передаётся автоматически.</small>
+              <small>Минимум 1 ₽. Сумма подставится на DonatePay автоматически.</small>
             </label>
 
             <div class="topup-summary" aria-live="polite">
@@ -229,21 +235,25 @@
             <div class="topup-step">
               <span class="num">3</span>
               <div>
-                <h2>Ник для зачисления</h2>
-                <p>Скопируйте и вставьте его в поле «Имя» или «Сообщение» на DonatePay.</p>
+                <h2>Осталось оплатить</h2>
+                <p>Ник и сумма уже будут вписаны в форму DonatePay. Выберите способ оплаты и подтвердите платёж.</p>
               </div>
-            </div>
-
-            <div class="comment-box">
-              <code id="payComment">FOREO RP | Ник: Steve</code>
-              <button type="button" class="btn btn-secondary" id="copyComment">Копировать</button>
             </div>
 
             <button class="btn btn-primary btn-lg topup-pay" type="submit" id="payBtn">
               Перейти к оплате
               <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
             </button>
-            <p class="topup-safe">Откроется защищённая страница DonatePay. Мы не получаем и не храним данные вашей карты.</p>
+            <p class="topup-safe">Откроется защищённая страница DonatePay с уже заполненными ником и суммой. Мы не получаем и не храним данные вашей карты.</p>
+
+            <details class="topup-fallback">
+              <summary>Если DonatePay не подставил ник</summary>
+              <p>Скопируйте строку и вставьте её в поле «Имя» или «Сообщение» на DonatePay.</p>
+              <div class="comment-box">
+                <code id="payComment">FOREO RP | Ник: Steve</code>
+                <button type="button" class="btn btn-secondary" id="copyComment">Копировать</button>
+              </div>
+            </details>
           </form>
 
           <aside class="topup-side">
@@ -252,8 +262,8 @@
               <ol class="mini-steps">
                 <li>Укажите ник и сумму на этой странице.</li>
                 <li>Нажмите «Перейти к оплате».</li>
-                <li>Вставьте ник в поле «Имя» и/или в комментарий на DonatePay.</li>
-                <li>Оплатите — ДМ придут автоматически за 1–2 минуты.</li>
+                <li>На DonatePay ник и сумма уже подставлены — выберите способ оплаты.</li>
+                <li>После оплаты ДМ придут автоматически за 1–2 минуты.</li>
               </ol>
             </article>
 
@@ -289,7 +299,7 @@
           </details>
           <details>
             <summary>Что писать в поле «Имя» на DonatePay?</summary>
-            <p>Свой игровой ник, например <code>Steve</code>. Можно дополнительно вставить в комментарий строку <code>FOREO RP | Ник: Steve</code> — плагин понимает оба варианта.</p>
+            <p>Ничего — ник и сумма подставляются в ссылку автоматически. Если поле вдруг осталось пустым, введите свой игровой ник вручную, например <code>Steve</code>, или вставьте строку <code>FOREO RP | Ник: Steve</code> в комментарий.</p>
           </details>
           <details>
             <summary>Можно ли оплатить с другого аккаунта?</summary>
@@ -424,16 +434,6 @@
       updateSummary();
     });
 
-    document.getElementById('copyNick').addEventListener('click', function () {
-      var nick = getNick();
-      if (!nickPattern.test(nick)) {
-        if (typeof showToast === 'function') showToast('Сначала введите корректный ник', true);
-        nickInput.focus();
-        return;
-      }
-      copyText(nick, 'Ник скопирован!');
-    });
-
     document.getElementById('copyComment').addEventListener('click', function () {
       copyText(payComment.textContent, 'Комментарий скопирован!');
     });
@@ -447,9 +447,22 @@
         nickInput.focus();
         return;
       }
-      copyText(payComment.textContent, 'Ник скопирован — вставьте его на DonatePay');
 
-      var url = (typeof CONFIG !== 'undefined' && CONFIG.donatepay) || 'https://new.donatepay.ru/donate/1546093';
+      var base = (typeof CONFIG !== 'undefined' && CONFIG.donatepay) || 'https://new.donatepay.ru/donate/1546093';
+      var amount = getAmount();
+      if (amount < 1) {
+        if (typeof showToast === 'function') showToast('Введите сумму больше 0 ₽', true);
+        amountInput.focus();
+        return;
+      }
+      var params = new URLSearchParams();
+      params.set('name', nick);
+      params.set('amount', String(amount));
+      params.set('message', payComment.textContent);
+      var url = base + (base.indexOf('?') >= 0 ? '&' : '?') + params.toString();
+
+      if (typeof showToast === 'function') showToast('Открываем DonatePay — ник и сумма уже вписаны');
+
       var a = document.createElement('a');
       a.href = url;
       a.target = '_blank';
