@@ -170,10 +170,10 @@
           <span class="section-kicker">Донат и пополнение</span>
           <h1>Пополни <span>донат-монеты</span> за минуту</h1>
           <p class="lead">
-            1 ₽ = 1 донат-монета. Введите ник и сумму — на странице DonatePay они подставятся автоматически. Останется только выбрать способ оплаты.
+            1 ₽ = 1 донат-монета. Выберите сумму, в форме DonatePay ниже напишите свой игровой ник в комментарии к оплате — и оплатите. Монеты зачислятся автоматически.
           </p>
           <div class="topup-badges">
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Ник и сумма — автоматически</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Оплата прямо на сайте</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"></use></svg> Обычно 1–2 минуты</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"></use></svg> 1 ₽ = 1 ДМ</span>
           </div>
@@ -228,29 +228,24 @@
             <div class="topup-step">
               <span class="num">3</span>
               <div>
-                <h2>Осталось оплатить</h2>
-                <p>Нажмите кнопку ниже — откроется DonatePay с уже заполненными ником, суммой и комментарием. Вам останется только выбрать способ оплаты.</p>
+                <h2>Оплатите через DonatePay</h2>
+                <p>В поле <strong>«Комментарий к оплате»</strong> в форме ниже напишите только ваш игровой ник, например <code>Steve</code>. Сумма уже выбрана выше.</p>
               </div>
             </div>
 
-            <div class="comment-box" style="margin-bottom:14px">
-              <code id="payComment">FOREO RP | Ник: Steve</code>
+            <div class="dp-widget-wrap">
+              <iframe id="dpWidget" src="https://widget.donatepay.ru/widgets/page/b7b08d6f5c0122bf738b4178c266b6a3663a3df0d223120713b4498c6eaf98c4?widget_id=7979444&sum=100" width="1140" height="312" frameborder="0" loading="lazy" title="Оплата через DonatePay"></iframe>
             </div>
-
-            <button class="btn btn-primary btn-lg topup-pay" type="submit" id="payBtn">
-              Перейти к оплате
-              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
-            </button>
-            <p class="topup-safe">Откроется защищённая страница DonatePay с уже заполненными данными. Мы не получаем и не храним данные вашей карты.</p>
+            <p class="topup-safe">Оплата проходит через защищённую форму DonatePay. Мы не получаем и не храним данные вашей карты.</p>
           </form>
 
           <aside class="topup-side">
             <article class="side-card">
               <h3>Как это работает</h3>
               <ol class="mini-steps">
-                <li>Укажите ник и сумму на этой странице.</li>
-                <li>Нажмите «Перейти к оплате».</li>
-                <li>На DonatePay ник и сумма уже подставлены — выберите способ оплаты.</li>
+                <li>Выберите сумму на этой странице.</li>
+                <li>В форме DonatePay ниже напишите свой игровой ник в поле «Комментарий к оплате».</li>
+                <li>Выберите способ оплаты и подтвердите платёж.</li>
                 <li>После оплаты ДМ придут автоматически за 1–2 минуты.</li>
               </ol>
             </article>
@@ -286,8 +281,8 @@
             <p>Обычно 1–2 минуты после успешной оплаты. Плагин проверяет платежи автоматически. Если вы были не в сети, монеты начислятся при следующем входе.</p>
           </details>
           <details>
-            <summary>Что писать на DonatePay?</summary>
-            <p>Ничего — ник, сумма и комментарий подставляются автоматически по ссылке. Вам остаётся только выбрать способ оплаты и подтвердить платёж.</p>
+            <summary>Что писать в комментарии к оплате?</summary>
+            <p>Просто ваш игровой ник, например <code>Steve</code>. Этого достаточно, чтобы монеты зачислились на правильный аккаунт.</p>
           </details>
           <details>
             <summary>Можно ли оплатить с другого аккаунта?</summary>
@@ -336,8 +331,9 @@
     var amountGrid = document.getElementById('amountGrid');
     var sumRub = document.getElementById('sumRub');
     var sumDm = document.getElementById('sumDm');
-    var payComment = document.getElementById('payComment');
     var nickHint = document.getElementById('nickHint');
+    var dpWidget = document.getElementById('dpWidget');
+    var dpWidgetBase = 'https://widget.donatepay.ru/widgets/page/b7b08d6f5c0122bf738b4178c266b6a3663a3df0d223120713b4498c6eaf98c4?widget_id=7979444&sum=';
     var nickPattern = /^[A-Za-z0-9_]{3,16}$/;
 
     function fmt(n) {
@@ -359,12 +355,14 @@
       var amount = getAmount();
       sumRub.textContent = amount > 0 ? fmt(amount) + ' ₽' : '—';
       sumDm.textContent = amount > 0 ? fmt(amount) + ' ДМ' : '—';
+      if (dpWidget) {
+        var widgetAmount = amount > 0 ? amount : 100;
+        var nextSrc = dpWidgetBase + widgetAmount;
+        if (dpWidget.getAttribute('src') !== nextSrc) dpWidget.setAttribute('src', nextSrc);
+      }
     }
 
-    function updateComment() {
-      var nick = getNick();
-      payComment.textContent = 'FOREO RP | Ник: ' + (nick || 'Steve');
-    }
+    function updateComment() {}
 
     function updateNickState() {
       var nick = getNick();
@@ -424,36 +422,6 @@
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
-      var nick = getNick();
-      if (!nickPattern.test(nick)) {
-        updateNickState();
-        if (typeof showToast === 'function') showToast('Введите корректный ник Minecraft', true);
-        nickInput.focus();
-        return;
-      }
-
-      var base = (typeof CONFIG !== 'undefined' && CONFIG.donatepay) || 'https://new.donatepay.ru/donate/1546093';
-      var amount = getAmount();
-      if (amount < 1) {
-        if (typeof showToast === 'function') showToast('Введите сумму больше 0 ₽', true);
-        amountInput.focus();
-        return;
-      }
-      var params = new URLSearchParams();
-      params.set('name', nick);
-      params.set('amount', String(amount));
-      params.set('message', payComment.textContent);
-      var url = base + (base.indexOf('?') >= 0 ? '&' : '?') + params.toString();
-
-      if (typeof showToast === 'function') showToast('Открываем DonatePay — ник и сумма уже вписаны');
-
-      var a = document.createElement('a');
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
     });
 
     try {
