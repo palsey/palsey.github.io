@@ -184,22 +184,6 @@
             <div class="topup-step">
               <span class="num">1</span>
               <div>
-                <h2>Ваш игровой ник</h2>
-                <p>Тот же ник, под которым вы заходите на сервер.</p>
-              </div>
-            </div>
-
-            <label class="field" for="nick">
-              <span>Ник в Minecraft</span>
-              <div class="field-row">
-                <input id="nick" name="nick" type="text" placeholder="Steve" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false">
-              </div>
-              <small id="nickHint">3–16 символов: латинские буквы, цифры и <code>_</code>.</small>
-            </label>
-
-            <div class="topup-step">
-              <span class="num">2</span>
-              <div>
                 <h2>Сумма пополнения</h2>
                 <p>Выберите готовую сумму или введите свою.</p>
               </div>
@@ -226,7 +210,7 @@
             </div>
 
             <div class="topup-step">
-              <span class="num">3</span>
+              <span class="num">2</span>
               <div>
                 <h2>Оплатите через DonatePay</h2>
                 <p>В поле <strong>«Комментарий к оплате»</strong> в форме ниже напишите только ваш игровой ник, например <code>Steve</code>. Сумма уже выбрана выше.</p>
@@ -326,22 +310,15 @@
   <script>
   (function () {
     var form = document.getElementById('topupForm');
-    var nickInput = document.getElementById('nick');
     var amountInput = document.getElementById('customAmount');
     var amountGrid = document.getElementById('amountGrid');
     var sumRub = document.getElementById('sumRub');
     var sumDm = document.getElementById('sumDm');
-    var nickHint = document.getElementById('nickHint');
     var dpWidget = document.getElementById('dpWidget');
     var dpWidgetBase = 'https://widget.donatepay.ru/widgets/page/b7b08d6f5c0122bf738b4178c266b6a3663a3df0d223120713b4498c6eaf98c4?widget_id=7979444&sum=';
-    var nickPattern = /^[A-Za-z0-9_]{3,16}$/;
 
     function fmt(n) {
       return new Intl.NumberFormat('ru-RU').format(n);
-    }
-
-    function getNick() {
-      return (nickInput.value || '').trim();
     }
 
     function getAmount() {
@@ -361,47 +338,6 @@
         if (dpWidget.getAttribute('src') !== nextSrc) dpWidget.setAttribute('src', nextSrc);
       }
     }
-
-    function updateComment() {}
-
-    function updateNickState() {
-      var nick = getNick();
-      var ok = nickPattern.test(nick);
-      nickInput.classList.toggle('is-invalid', nick.length > 0 && !ok);
-      if (!nick) {
-        nickHint.textContent = '3–16 символов: латинские буквы, цифры и _.';
-      } else if (ok) {
-        nickHint.textContent = 'Ник выглядит корректно.';
-      } else {
-        nickHint.textContent = 'Ник должен быть 3–16 символов: A–Z, 0–9, _.';
-      }
-      updateComment();
-      return ok;
-    }
-
-    async function copyText(text, okMessage) {
-      try {
-        var ok = false;
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        } else if (typeof copyToClipboard === 'function') {
-          ok = await copyToClipboard(text);
-        }
-        if (typeof showToast === 'function') {
-          showToast(ok ? okMessage : 'Не удалось скопировать', !ok);
-        }
-        return ok;
-      } catch (_) {
-        if (typeof showToast === 'function') showToast('Не удалось скопировать', true);
-        return false;
-      }
-    }
-
-    nickInput.addEventListener('input', function () {
-      updateNickState();
-      try { localStorage.setItem('foreorp_nick', getNick()); } catch (_) {}
-    });
 
     amountGrid.addEventListener('click', function (event) {
       var chip = event.target.closest('.amount-chip');
@@ -424,17 +360,6 @@
       event.preventDefault();
     });
 
-    try {
-      var saved = localStorage.getItem('foreorp_nick');
-      if (saved) nickInput.value = saved;
-    } catch (_) {}
-
-    try {
-      var fromUrl = new URLSearchParams(location.search).get('nick');
-      if (fromUrl && nickPattern.test(fromUrl)) nickInput.value = fromUrl;
-    } catch (_) {}
-
-    updateNickState();
     updateSummary();
   })();
   </script>
