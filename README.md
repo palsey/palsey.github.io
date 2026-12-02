@@ -5,6 +5,8 @@
 ## Что лежит в архиве
 
 - `index.html` — разметка, секции, встроенный видео-плеер, блок о безопасной загрузке, inline SVG-иконки.
+- `topup/index.html` — страница пополнения через DonatePay: ник, пресеты суммы, расчёт донат-монет, копирование комментария и переход к оплате.
+- `donate/index.html` — услуги, цены и инструкция по покупке в `/shop`.
 - `user-agreement.html` — отдельная страница с пользовательским соглашением; открывается отдельной кнопкой «Пользовательское соглашение» в подвале.
 - `style.css` — тёмный дизайн, glassmorphism, неон, адаптив, сетка, градиент и рамка для видео.
 - `script.js` — конфиг, встраивание видео, живой статус сервера, копирование IP, тост, мобильное меню, автоскрытие надписи о релизе.
@@ -44,7 +46,8 @@
 const SERVER_IP_RU = "mc.foreorp.ru";
 const SERVER_IP_ONLINE = "mc.foreorp.online";
 const SERVER_IP = isOnlineDomain() ? SERVER_IP_ONLINE : SERVER_IP_RU;
-const DONATE_URL = "https://www.donationalerts.com/r/pa1sey";
+const DONATE_URL = (isOnlineDomain() ? "https://foreorp.online" : "https://foreorp.ru") + "/topup/";
+const DONATEPAY_URL = "https://new.donatepay.ru/donate/1546093";
 const LAUNCHER_EXE_URL = "https://github.com/palsey/foreorp-launcher/releases/download/v1.1.0/ForeoRP-Launcher-1.1.0-x64.exe";
 const GITHUB_URL = "https://github.com/palsey/foreorp-launcher/releases";
 const VIDEO_GUIDE_URL = "https://youtu.be/_DD9a7ppbnY";
@@ -53,16 +56,29 @@ const VIDEO_GUIDE_URL = "https://youtu.be/_DD9a7ppbnY";
 Замените при необходимости:
 
 1. `SERVER_IP_RU` / `SERVER_IP_ONLINE` — адреса для двух доменов. Скрипт сам выбирает `mc.foreorp.online`, если сайт открыт на `foreorp.online`, и `mc.foreorp.ru` в остальных случаях. Выбранный адрес уходит в API статуса `api.mcsrvstat.us/3/<IP>`, показывается в блоке IP и копируется кнопкой. Для `mc.foreorp.online` нужна отдельная DNS-запись на тот же сервер, что и `mc.foreorp.ru`.
-2. `DONATE_URL` — уже заполнен ссылкой на Donation Alerts сервера: `https://www.donationalerts.com/r/pa1sey`.
-3. `LAUNCHER_EXE_URL` — ссылка «Скачать лаунчер»: установщик `.exe` со страницы релиза GitHub.
-4. `GITHUB_URL` — страница релизов GitHub (кнопка «Скачать с GitHub»).
-5. `VIDEO_GUIDE_URL` — видео-гайд. Из него автоматически получается адрес встроенного плеера (`youtube-nocookie.com/embed/...`), а кнопки «Видео-гайд» ведут к секции с плеером на странице.
+2. `DONATE_URL` — страница пополнения на этом же сайте: `/topup/`. Домен подставляется автоматически (`foreorp.ru` или `foreorp.online`).
+3. `DONATEPAY_URL` — публичная страница оплаты DonatePay: `https://new.donatepay.ru/donate/1546093`. Это не секретный ключ; API-токен хранится только в `config.yml` плагина на сервере.
+4. `LAUNCHER_EXE_URL` — ссылка «Скачать лаунчер»: установщик `.exe` со страницы релиза GitHub.
+5. `GITHUB_URL` — страница релизов GitHub (кнопка «Скачать с GitHub»).
+6. `VIDEO_GUIDE_URL` — видео-гайд. Из него автоматически получается адрес встроенного плеера (`youtube-nocookie.com/embed/...`), а кнопки «Видео-гайд» ведут к секции с плеером на странице.
 
 Discord-ссылка уже выставлена на `https://discord.gg/YjjSMtzjgp` в строке `const DISCORD_URL` и менять её не нужно.
 
 > Все значения уже финальные: IP, донат, ссылка на установщик `.exe` и встроенный видео-плеер работают без заглушек. Если заменить Video ID, плеер подхватит новое видео автоматически.
 
 В секции «Донат» указан курс: `1 ₽ = 1 донат-монета` и `1 монета = 100 игровой валюты` (обмен в `/shop`).
+
+### Пополнение через DonatePay
+
+Страница `/topup/` — это витрина пополнения. Секретного ключа на ней нет: она только формирует понятный комментарий с ником и открывает публичную страницу оплаты `https://new.donatepay.ru/donate/1546093`.
+
+1. Игрок вводит ник и сумму, копирует строку вида `FOREO RP | Ник: Steve`.
+2. На DonatePay вставляет ник в поле «Имя» и/или комментарий.
+3. Плагин `ForeoDonat` на сервере опрашивает `GET https://donatepay.ru/api/v1/transactions` с секретным токеном из `config.yml`.
+4. Платёж со статусом `success` и типом `donation` зачисляется как `1 ₽ = 1 ДМ`, дедупликация идёт по ID транзакции.
+5. Если игрок оффлайн, монеты ждут его в `data.yml` и выдаются при входе.
+
+API-токен DonatePay хранится **только** в `plugins/ForeoDonat/config.yml` на сервере. Не вставляйте его в `script.js`, HTML или GitHub. Публичный ID получателя `1546093` — это не секрет, его можно указывать в ссылке.
 
 Блок «Безопасность» показывает официальный релиз GitHub, открытый репозиторий и имя установщика `ForeoRP-Launcher-1.1.0-x64.exe`. Блоков с контрольными суммами на сайте больше нет: игроку достаточно скачать установщик с официальной страницы релиза.
 

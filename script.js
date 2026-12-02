@@ -31,7 +31,10 @@ function isOnlineDomain() {
 }
 
 const SERVER_IP = isOnlineDomain() ? SERVER_IP_ONLINE : SERVER_IP_RU;
-const DONATE_URL = "https://www.donationalerts.com/r/pa1sey";
+// Страница пополнения на этом же сайте. Домен выбирается автоматически.
+const DONATE_URL = (isOnlineDomain() ? "https://foreorp.online" : "https://foreorp.ru") + "/topup/";
+// Публичная страница оплаты DonatePay. Это не секретный ключ, его можно хранить в JS.
+const DONATEPAY_URL = "https://new.donatepay.ru/donate/1546093";
 const LAUNCHER_EXE_URL = "https://github.com/palsey/foreorp-launcher/releases/download/v1.1.0/ForeoRP-Launcher-1.1.0-x64.exe";
 const GITHUB_URL = "https://github.com/palsey/foreorp-launcher/releases";
 const LAUNCHER_REPO_URL = "https://github.com/palsey/foreorp-launcher";
@@ -70,6 +73,7 @@ const DISCORD_URL = "https://discord.gg/YjjSMtzjgp";
 const CONFIG = {
   ip: SERVER_IP,
   donate: DONATE_URL,
+  donatepay: DONATEPAY_URL,
   launcherExe: LAUNCHER_EXE_URL,
   github: GITHUB_URL,
   githubSource: LAUNCHER_REPO_URL,
