@@ -260,19 +260,6 @@ async function handleCopyIp() {
   if (button) button.addEventListener("click", handleCopyIp);
 });
 
-/* ---------------- Дата релиза ---------------- */
-
-// Текст на странице не содержит год, но дата хранится здесь в одном месте.
-// 18:00 указано по московскому времени (+03:00).
-const RELEASE_DATE = new Date("2026-12-04T18:00:00+03:00");
-
-function updateReleaseLabels() {
-  const released = Date.now() >= RELEASE_DATE.getTime();
-  document.querySelectorAll("[data-release-label]").forEach((el) => {
-    el.hidden = released;
-  });
-}
-
 /* ---------------- Мобильное меню и навигация ---------------- */
 
 const navToggle = document.getElementById("navToggle");
@@ -363,8 +350,6 @@ if ("IntersectionObserver" in window && navLinks.length) {
 /* ---------------- Запуск ---------------- */
 
 applyConfig();
-updateReleaseLabels();
-setInterval(updateReleaseLabels, 60000);
 
 if (statusBadge || statusText || statusHint || playerCount) {
   updateServerStatus();

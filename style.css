@@ -421,7 +421,6 @@ a:focus-visible {
   margin-bottom: 18px;
 }
 
-.release-banner,
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -433,19 +432,6 @@ a:focus-visible {
   font-weight: 800;
   letter-spacing: 0.03em;
   line-height: 1.2;
-}
-
-.release-banner {
-  border: 1px solid rgba(251, 191, 36, 0.34);
-  color: #ffe3a3;
-  background: rgba(251, 191, 36, 0.09);
-}
-
-.release-banner svg {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-  color: var(--amber);
 }
 
 .eyebrow {
@@ -1481,12 +1467,6 @@ main section[id] {
   font-size: 0.78rem;
 }
 
-.footer-release {
-  color: var(--amber);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 /* ---------------- User agreement page ---------------- */
 
 .header-back {
@@ -1789,10 +1769,6 @@ main section[id] {
     border-left: 0;
   }
 
-  .footer-release {
-    white-space: normal;
-  }
-
   .legal-page {
     min-height: auto;
     padding: 44px 0 64px;
@@ -1864,7 +1840,6 @@ main section[id] {
     font-size: 1.85rem;
   }
 
-  .release-banner,
   .eyebrow {
     white-space: normal;
     border-radius: 16px;
